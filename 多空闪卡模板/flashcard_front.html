@@ -1,0 +1,32 @@
+<div class="card">
+    <div class="card-content">{{正面}}</div>
+    {{#Tags}}
+    <div class="tags">{{clickable:Tags}}</div>
+    {{/Tags}}
+</div>
+
+<script>
+    var tagsContainerEl = document.querySelectorAll(".tags > *");
+    if (tagsContainerEl.length > 0) {
+        var tags = [];
+        tagsContainerEl.forEach((tagEl) => {
+            tagEl.classList.add("tag");
+            tags.push(tagEl.innerHTML);
+            tags.forEach((tag) => {
+                var childTag = tag.split("::").filter(Boolean);
+                tagEl.innerHTML = childTag[childTag.length - 1].trim();
+            });
+        });
+    } else {
+        tagsContainerEl = document.querySelector(".tags");
+        if (tagsContainerEl) {
+            var tags = tagsContainerEl.innerHTML.split(" ").filter(Boolean);
+            var html = "";
+            tags.forEach((tag) => {
+                var childTag = tag.split("::").filter(Boolean);
+                html += "<span class='tag'>" + childTag[childTag.length - 1] + "</span>";
+            });
+            tagsContainerEl.innerHTML = html;
+        }
+    }
+</script>
